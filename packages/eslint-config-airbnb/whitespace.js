@@ -52,10 +52,21 @@ if (CLIEngine) {
   const { execSync } = require('child_process');
 
   // NOTE: ESLint adds runtime statistics to the output (so it's no longer JSON) if TIMING is set
-  module.exports = JSON.parse(String(execSync(path.join(__dirname, 'whitespace-async.js'), {
-    env: {
-      ...process.env,
-      TIMING: undefined,
-    }
-  })));
+  let stdout;
+  try {
+    stdout = String(execSync(path.join(__dirname, 'whitespace-async.js'), {
+      env: {
+        ...process.env,
+        TIMING: undefined,
+      },
+    }));
+  } catch (err) {
+    throw new Error(`Failed to execute whitespace-async.js: ${err.message}`, { cause: err });
+  }
+
+  try {
+    module.exports = JSON.parse(stdout);
+  } catch (err) {
+    throw new Error(`Failed to parse JSON output from whitespace-async.js: ${err.message}`, { cause: err });
+  }
 }
