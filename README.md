@@ -2451,15 +2451,15 @@ Other Style Guides
     ```
 
   <a name="comments--singleline"></a><a name="17.2"></a>
-  - [18.2](#comments--singleline) Use `//` for single line comments. Place single line comments on a newline above the subject of the comment. Put an empty line before the comment unless it’s on the first line of a block.
+  - [18.2](#comments--singleline) Use `//` for single-line comments. A short comment can follow the code on the same line. If the comment pushes the line over [100 characters](#whitespace--max-len), move it above the code. Leave a blank line before a standalone comment unless it’s the first line of a block.
 
     ```javascript
-    // bad
-    const active = true;  // is current tab
-
     // good
-    // is current tab
-    const active = true;
+    const timeout = 5000; // milliseconds
+
+    // also good
+    // Match the timeout used by the upstream service.
+    const timeout = 5000;
 
     // bad
     function getType() {
