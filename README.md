@@ -3741,6 +3741,28 @@ Other Style Guides
     $sidebar.find('ul').hide();
     ```
 
+  <a name="jquery--current-target"></a>
+  - [26.5](#jquery--current-target) Use `event.currentTarget` to access the element handling a jQuery event in an arrow function.
+
+    > Why? An arrow function keeps `this` from its enclosing scope. If you click a child of the button, `event.target` may be that child, while `event.currentTarget` is the button.
+
+    ```javascript
+    // bad
+    $buttons.on('click', () => {
+      $(this).hide();
+    });
+
+    // good
+    $buttons.on('click', (event) => {
+      $(event.currentTarget).hide();
+    });
+
+    // also good
+    $buttons.on('click', function hideButton() {
+      $(this).hide();
+    });
+    ```
+
 **[⬆ back to top](#table-of-contents)**
 
 ## ECMAScript 5 Compatibility
