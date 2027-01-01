@@ -87,6 +87,7 @@
     "node": "^10.12.0 || >=12.0.0"
   },
   "dependencies": {
+    "@eslint/eslintrc": "^2.1.4",
     "confusing-browser-globals": "^1.0.11"
   }
 }

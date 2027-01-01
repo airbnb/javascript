@@ -66,6 +66,7 @@
   },
   "homepage": "https://github.com/airbnb/javascript",
   "dependencies": {
+    "@eslint/eslintrc": "^2.1.4",
     "eslint-config-airbnb-base": "^15.0.0"
   },
   "devDependencies": {
