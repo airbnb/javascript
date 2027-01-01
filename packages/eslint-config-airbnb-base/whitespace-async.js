@@ -3,9 +3,16 @@
 const { isArray } = Array;
 const { entries } = Object;
 const { ESLint } = require('eslint');
+const { FlatCompat } = require('@eslint/eslintrc');
 
 const baseConfig = require('.');
 const whitespaceRules = require('./whitespaceRules');
+
+const isFlatConfig = Number(ESLint.version.split('.')[0]) >= 9;
+const compat = isFlatConfig && new FlatCompat({
+  baseDirectory: __dirname,
+  resolvePluginsRelativeTo: __dirname,
+});
 
 const severities = ['off', 'warn', 'error'];
 
@@ -21,9 +28,12 @@ function getSeverity(ruleConfig) {
 
 async function onlyErrorOnRules(rulesToError, config) {
   const errorsOnly = { ...config };
-  const cli = new ESLint({
+  const cli = new ESLint(isFlatConfig ? {
+    overrideConfigFile: true,
+    overrideConfig: compat.config(config),
+  } : {
     useEslintrc: false,
-    baseConfig: config
+    baseConfig: config,
   });
   const baseRules = (await cli.calculateConfigForFile(require.resolve('./'))).rules;
 
